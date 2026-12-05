@@ -51,7 +51,7 @@ T0=$(date +%s)
 OUT_DIR="runs/$MODEL-$TASK"
 set +e
 env HF_TOKEN="$HF_TOKEN" MODEL_API_KEY=ollama \
-  JUDGE_BASE_URL=http://172.17.0.1:11434/v1 JUDGE_API_KEY=local JUDGE_MODEL="$MODEL" \
+  JUDGE_BASE_URL=http://172.17.0.1:11434/v1 JUDGE_API_KEY=local JUDGE_MODEL="$MODEL-judge" \
   uv run python eval/run.py "$WORK/sub" \
   --tasks "$TASK" --tasks-dir "$WORK/tasksdir/tasks" --out "$OUT_DIR" \
   --model-base-url http://172.17.0.1:11434/v1 \

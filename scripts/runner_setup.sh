@@ -42,5 +42,11 @@ if ! ollama list | grep -q "$MODEL"; then
   printf 'FROM %s\nPARAMETER num_predict 2048\nPARAMETER num_ctx 8192\n' "$BASE_MODEL" > /tmp/Modelfile.$MODEL
   ollama create "$MODEL" -f /tmp/Modelfile.$MODEL
 fi
+# --- judge variant: longer output + bigger ctx (fire-test 24-criteria grading
+# truncated at capped num_predict 2048 -> criterion index mismatch) ---
+if ! ollama list | grep -q "$MODEL-judge"; then
+  printf 'FROM %s\nPARAMETER num_predict 8192\nPARAMETER num_ctx 32768\n' "$BASE_MODEL" > /tmp/Modelfile.$MODEL-judge
+  ollama create "$MODEL-judge" -f /tmp/Modelfile.$MODEL-judge
+fi
 ollama list
 echo SETUP_DONE
