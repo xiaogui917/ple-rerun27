@@ -1,0 +1,17 @@
+note: model_api openai-compatible/qwen2.5-3b-capped is a model of your own, which runs locally only: the competition accepts only google-cloud/<id> models (docs/models.md)
+rubric and checks-judge tasks are judged by qwen2.5-3b-capped at http://172.17.0.1:11434/v1 (JUDGE_* to change)
+building xiaozhi-ple-harness ...
+attempt 1: 1 task(s), 1 at a time; Harbor writes /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-fire-test-validation-memo/attempt1/harbor.log (tail -f it to follow)
+  grading fire-test-validation-memo again from the deliverables your harness left (pass 1 of 3; your harness does not run)
+  grading fire-test-validation-memo again from the deliverables your harness left (pass 2 of 3; your harness does not run)
+  grading fire-test-validation-memo again from the deliverables your harness left (pass 3 of 3; your harness does not run)
+
+task                       score  status
+fire-test-validation-memo  0.000  grader failed: RuntimeError: judge failed after 3 attempts: ValueError: criterion index mismatch: missing [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,  (3 gradings of its deliverables) (521 s)
+
+xiaozhi-ple-harness (openai-compatible/qwen2.5-3b-capped): 0.000 over 1 task(s)
+warning: 1 task(s) have no measurement: fire-test-validation-memo (grader failed: RuntimeError: judge failed after 3 attempts: ValueError: criterion index mismatch: missing [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,  (3 gradings of its deliverables)). They count 0 above, as on the leaderboard once its attempts are used up. A grader that failed is usually the judge (JUDGE_*, or your model server): fix it and grade the deliverables again with `uv run python eval/run.py --regrade /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-fire-test-validation-memo`, which does not run your harness. What the verifier printed is in the trial's verifier folder (test-stdout.txt, grade.log, and GRADER_FAILED.txt from a grader that gave up): /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-fire-test-validation-memo/attempt1/jobs/dev/fire-test-validation-memo__5T8zL5J/verifier. What Harbor printed is in /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-fire-test-validation-memo/attempt1/harbor.log.
+results: /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-fire-test-validation-memo/results.json
+
+artifacts: none
+  fire-test-validation-memo: not exported, it has no measured result in this run
