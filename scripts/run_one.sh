@@ -32,6 +32,8 @@ snapshot_download(repo_id='google/physical-engineerings-last-exam', repo_type='d
 "
 python3 "$WORK/scripts/patch_dockerfile.py" "$WORK/tasksdir/tasks/$TASK/environment/Dockerfile"
 python3 "$WORK/scripts/prepare_env_image.py" "$TASK" "$WORK/tasksdir/tasks" "$MODEL"
+docker builder prune -af >/dev/null 2>&1 || true
+df -h / | tail -1
 
 # --- disk guard in background during eval ---
 (
@@ -41,7 +43,8 @@ python3 "$WORK/scripts/prepare_env_image.py" "$TASK" "$WORK/tasksdir/tasks" "$MO
     docker image prune -f >/dev/null 2>&1
     uv cache prune >/dev/null 2>&1
     U=$(df / | awk 'NR==2{gsub(/%/,"",$5); print $5}')
-    if [ "$U" -gt 85 ]; then docker system prune -af --volumes >/dev/null 2>&1; fi
+    if [ "$U" -gt 78 ]; then docker system prune -af >/dev/null 2>&1; fi
+    if [ "$U" -gt 88 ]; then docker system prune -af --volumes >/dev/null 2>&1; fi
   done
 ) &
 GUARD_PID=$!
@@ -51,8 +54,8 @@ T0=$(date +%s)
 OUT_DIR="runs/$MODEL-$TASK"
 set +e
 env HF_TOKEN="$HF_TOKEN" MODEL_API_KEY=ollama \
-  JUDGE_BASE_URL=http://172.17.0.1:11434/v1 JUDGE_API_KEY=local JUDGE_MODEL="$MODEL-judge" \
-  uv run python eval/run.py "$WORK/sub" \
+  JUDGE_BASE_URL=http://172.17.0.1:11434/v1 JUDGE_API_KEY=local JUDGE_MODEL="qwen2.5-3b-capped-judge" \
+  timeout -k 60 19800 uv run python eval/run.py "$WORK/sub" \
   --tasks "$TASK" --tasks-dir "$WORK/tasksdir/tasks" --out "$OUT_DIR" \
   --model-base-url http://172.17.0.1:11434/v1 \
   --attempts 2 > /tmp/eval.log 2>&1

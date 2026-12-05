@@ -8,7 +8,17 @@ BASE_MODEL=$(echo "$MODEL" | sed 's/-capped$//' | sed 's/-/:/')
 
 # --- Docker: cap BuildKit cache so env image builds fit the runner disk ---
 sudo mkdir -p /etc/docker
-echo '{"builder":{"gc":{"enabled":true,"defaultKeepStorage":"5GB"}}}' | sudo tee /etc/docker/daemon.json >/dev/null
+ROOT_FREE=$(df -B1 / | awk 'NR==2{print $4}')
+MNT_FREE=$(df -B1 /mnt 2>/dev/null | awk 'NR==2{print $4}')
+echo "disk free: root=$ROOT_FREE mnt=$MNT_FREE"
+df -h / /mnt 2>/dev/null | while IFS= read -r line; do echo "::notice::df: $line"; done
+if [ -n "$MNT_FREE" ] && [ "$MNT_FREE" -gt "$ROOT_FREE" ]; then
+  sudo mkdir -p /mnt/docker
+  echo '{"builder":{"gc":{"enabled":true,"defaultKeepStorage":"5GB"}},"data-root":"/mnt/docker"}' | sudo tee /etc/docker/daemon.json >/dev/null
+  echo "docker data-root -> /mnt/docker"
+else
+  echo '{"builder":{"gc":{"enabled":true,"defaultKeepStorage":"5GB"}}}' | sudo tee /etc/docker/daemon.json >/dev/null
+fi
 sudo systemctl restart docker
 for i in $(seq 1 60); do docker info >/dev/null 2>&1 && break; sleep 2; done
 docker run --rm hello-world >/dev/null 2>&1 || { echo DOCKER_RUN_FAIL; docker run --rm hello-world 2>&1 | tail -5; exit 1; }
@@ -42,11 +52,12 @@ if ! ollama list | grep -q "$MODEL"; then
   printf 'FROM %s\nPARAMETER num_predict 2048\nPARAMETER num_ctx 8192\n' "$BASE_MODEL" > /tmp/Modelfile.$MODEL
   ollama create "$MODEL" -f /tmp/Modelfile.$MODEL
 fi
-# --- judge variant: longer output + bigger ctx (fire-test 24-criteria grading
-# truncated at capped num_predict 2048 -> criterion index mismatch) ---
-if ! ollama list | grep -q "$MODEL-judge"; then
-  printf 'FROM %s\nPARAMETER num_predict 8192\nPARAMETER num_ctx 32768\n' "$BASE_MODEL" > /tmp/Modelfile.$MODEL-judge
-  ollama create "$MODEL-judge" -f /tmp/Modelfile.$MODEL-judge
+# --- judge variant: always 3b-based (7b judge timed out at grader's 840s cap
+# on 24-criteria grading; 3b judge is faster and uniform across jobs) ---
+ollama pull qwen2.5:3b
+if ! ollama list | grep -q "qwen2.5-3b-capped-judge"; then
+  printf 'FROM qwen2.5:3b\nPARAMETER num_predict 8192\nPARAMETER num_ctx 32768\n' > /tmp/Modelfile.judge
+  ollama create qwen2.5-3b-capped-judge -f /tmp/Modelfile.judge
 fi
 ollama list
 echo SETUP_DONE
