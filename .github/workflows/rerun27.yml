@@ -1,0 +1,79 @@
+name: ple-rerun27
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'matrix.json'
+      - '.github/workflows/rerun27.yml'
+      - 'scripts/**'
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          print("matrix=" + json.dumps(json.load(open("matrix.json"))))
+          PY
+
+  eval:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL 2>/dev/null || true
+          sudo apt-get clean
+          docker system prune -af >/dev/null 2>&1 || true
+          df -h /
+
+      - name: Cache Ollama models
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: ollama-${{ matrix.model }}-v1
+
+      - name: Setup runner (Harbor + Ollama + model)
+        env:
+          MODEL: ${{ matrix.model }}
+        run: bash scripts/runner_setup.sh
+
+      - name: Eval ${{ matrix.task }} / ${{ matrix.model }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          MODEL: ${{ matrix.model }}
+          TASK: ${{ matrix.task }}
+        run: bash scripts/run_one.sh
+
+      - name: Commit results to results branch
+        if: always()
+        env:
+          MODEL: ${{ matrix.model }}
+          TASK: ${{ matrix.task }}
+        run: bash scripts/commit_results.sh
+
+      - name: Upload result tarball (backup)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.model }}-${{ matrix.task }}
+          path: results/
+          if-no-files-found: ignore
+          retention-days: 30

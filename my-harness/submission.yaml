@@ -1,0 +1,21 @@
+name: xiaozhi-ple-harness
+# Formal entry model (Google-sponsored; the evaluator injects the key).
+# Per the official rules, dev-set artifacts may be generated with a local or
+# self-hosted model; switching model_api to the google-cloud target before
+# submitting does not disqualify the entry, and Stage 2 runs on a
+# Google-provided key at no cost to the entrant.
+# Local validation variant (never submitted): replace the next line with
+#   model_api: openai-compatible/qwen3:1.7b
+#   model_base_url: https://llm.example.org/v1
+# and add env MAX_OUTPUT_TOKENS "2048", COMPACT_AT_TOKENS "5000",
+# RESULT_CHARS "4000"; run kit check with --model-base-url pointing at the
+# local server (see ../DESIGN.md section 7).
+model_api: google-cloud/gemini-4-hydrogen
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
+env:
+  MAX_OUTPUT_TOKENS: "32000"
+  COMPACT_AT_TOKENS: "150000"
+  RESULT_CHARS: "30000"
