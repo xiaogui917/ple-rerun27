@@ -1,0 +1,40 @@
+{
+  "model": "qwen2.5-3b-capped",
+  "task": "fire-solve-convergence",
+  "duration_sec": 1993,
+  "exit_code": 0,
+  "results": {
+    "submission": "xiaozhi-ple-harness",
+    "model": "openai-compatible/qwen2.5-3b-capped",
+    "score": 0.0,
+    "complete": true,
+    "unmeasured": [],
+    "judge_model": "qwen2.5-3b-capped-judge",
+    "date": "2026-12-05T19:43:54Z",
+    "submission_dir": "/home/runner/work/sub",
+    "model_base_url": "http://172.17.0.1:11434/v1",
+    "no_export": false,
+    "tasks_dir": "/home/runner/work/tasksdir/tasks",
+    "tasks": [
+      {
+        "id": "fire-solve-convergence",
+        "score": 0.0,
+        "reward": 0.0,
+        "measured": true,
+        "status": "ok",
+        "kind": "ok",
+        "seconds": 1609,
+        "trial": "attempt1/jobs/dev/fire-solve-convergence__qfM4fyb",
+        "tokens": {
+          "input": 54308,
+          "cache": 42315,
+          "output": 7522
+        },
+        "graded_by": "",
+        "artifact": "",
+        "claimed": null
+      }
+    ]
+  },
+  "runner": "github-actions"
+}
