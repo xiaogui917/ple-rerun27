@@ -1,1 +1,6 @@
-[{"model":"qwen2.5-3b-capped","task":"fire-test-validation-memo"}]
+[
+  {
+    "model": "qwen2.5-3b-capped",
+    "task": "fire-test-validation-memo"
+  }
+]
