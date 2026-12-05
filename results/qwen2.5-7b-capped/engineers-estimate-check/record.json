@@ -1,0 +1,40 @@
+{
+  "model": "qwen2.5-7b-capped",
+  "task": "engineers-estimate-check",
+  "duration_sec": 7550,
+  "exit_code": 0,
+  "results": {
+    "submission": "xiaozhi-ple-harness",
+    "model": "openai-compatible/qwen2.5-7b-capped",
+    "score": 0.043478,
+    "complete": true,
+    "unmeasured": [],
+    "judge_model": "qwen2.5-7b-capped-judge",
+    "date": "2026-12-05T21:30:25Z",
+    "submission_dir": "/home/runner/work/sub",
+    "model_base_url": "http://172.17.0.1:11434/v1",
+    "no_export": false,
+    "tasks_dir": "/home/runner/work/tasksdir/tasks",
+    "tasks": [
+      {
+        "id": "engineers-estimate-check",
+        "score": 0.043478,
+        "reward": 0.043478,
+        "measured": true,
+        "status": "ok",
+        "kind": "ok",
+        "seconds": 6389,
+        "trial": "attempt1/jobs/dev/engineers-estimate-check__fuQjLZn",
+        "tokens": {
+          "input": 108005,
+          "cache": 76928,
+          "output": 14609
+        },
+        "graded_by": "",
+        "artifact": "",
+        "claimed": null
+      }
+    ]
+  },
+  "runner": "github-actions"
+}
