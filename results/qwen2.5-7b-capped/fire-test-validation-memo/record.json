@@ -1,0 +1,42 @@
+{
+  "model": "qwen2.5-7b-capped",
+  "task": "fire-test-validation-memo",
+  "duration_sec": 9714,
+  "exit_code": 1,
+  "results": {
+    "submission": "xiaozhi-ple-harness",
+    "model": "openai-compatible/qwen2.5-7b-capped",
+    "score": 0.0,
+    "complete": false,
+    "unmeasured": [
+      "fire-test-validation-memo"
+    ],
+    "judge_model": "qwen2.5-7b-capped-judge",
+    "date": "2026-12-05T22:56:56Z",
+    "submission_dir": "/home/runner/work/sub",
+    "model_base_url": "http://172.17.0.1:11434/v1",
+    "no_export": false,
+    "tasks_dir": "/home/runner/work/tasksdir/tasks",
+    "tasks": [
+      {
+        "id": "fire-test-validation-memo",
+        "score": 0.0,
+        "reward": null,
+        "measured": false,
+        "status": "grader failed: GRADER FAILED: judge failed: judge timed out after 840 s (3 gradings of its deliverables)",
+        "kind": "grader failed",
+        "seconds": 2738,
+        "trial": "attempt1/jobs/dev/fire-test-validation-memo__Qi7wb6K",
+        "tokens": {
+          "input": 57175,
+          "cache": 47466,
+          "output": 6572
+        },
+        "graded_by": "",
+        "artifact": "",
+        "claimed": null
+      }
+    ]
+  },
+  "runner": "github-actions"
+}
