@@ -1,0 +1,40 @@
+{
+  "model": "qwen2.5-3b-capped",
+  "task": "fill-compaction-acceptance",
+  "duration_sec": 4710,
+  "exit_code": 0,
+  "results": {
+    "submission": "xiaozhi-ple-harness",
+    "model": "openai-compatible/qwen2.5-3b-capped",
+    "score": 0.0,
+    "complete": true,
+    "unmeasured": [],
+    "judge_model": "qwen2.5-3b-capped-judge",
+    "date": "2026-12-05T20:24:24Z",
+    "submission_dir": "/home/runner/work/sub",
+    "model_base_url": "http://172.17.0.1:11434/v1",
+    "no_export": false,
+    "tasks_dir": "/home/runner/work/tasksdir/tasks",
+    "tasks": [
+      {
+        "id": "fill-compaction-acceptance",
+        "score": 0.0,
+        "reward": 0.0,
+        "measured": true,
+        "status": "ok; graded again from its deliverables",
+        "kind": "ok",
+        "seconds": 1266,
+        "trial": "attempt1/jobs/dev/fill-compaction-acceptance__L54pbxM",
+        "tokens": {
+          "input": 48561,
+          "cache": 41008,
+          "output": 7356
+        },
+        "graded_by": "attempt1-regrade1/jobs/dev/fill-compaction-acceptance__GBDNMFg",
+        "artifact": "",
+        "claimed": null
+      }
+    ]
+  },
+  "runner": "github-actions"
+}
