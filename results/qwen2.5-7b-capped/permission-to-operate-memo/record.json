@@ -1,0 +1,40 @@
+{
+  "model": "qwen2.5-7b-capped",
+  "task": "permission-to-operate-memo",
+  "duration_sec": 8766,
+  "exit_code": 0,
+  "results": {
+    "submission": "xiaozhi-ple-harness",
+    "model": "openai-compatible/qwen2.5-7b-capped",
+    "score": 0.0,
+    "complete": true,
+    "unmeasured": [],
+    "judge_model": "qwen2.5-7b-capped-judge",
+    "date": "2026-12-05T22:59:25Z",
+    "submission_dir": "/home/runner/work/sub",
+    "model_base_url": "http://172.17.0.1:11434/v1",
+    "no_export": false,
+    "tasks_dir": "/home/runner/work/tasksdir/tasks",
+    "tasks": [
+      {
+        "id": "permission-to-operate-memo",
+        "score": 0.0,
+        "reward": 0.0,
+        "measured": true,
+        "status": "ok",
+        "kind": "ok",
+        "seconds": 7094,
+        "trial": "attempt1/jobs/dev/permission-to-operate-memo__atwr4c3",
+        "tokens": {
+          "input": 91131,
+          "cache": 54861,
+          "output": 14024
+        },
+        "graded_by": "",
+        "artifact": "",
+        "claimed": null
+      }
+    ]
+  },
+  "runner": "github-actions"
+}
