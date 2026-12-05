@@ -1,0 +1,41 @@
+name: commit-test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'committest.trigger'
+      - '.github/workflows/commit-test.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  committest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dummy results + run commit_results.sh
+        env:
+          MODEL: test-model
+          TASK: test-task
+        run: |
+          mkdir -p results/test-model/test-task
+          echo '{"model":"test-model","task":"test-task","results":null}' > results/test-model/test-task/record.json
+          echo "dummy eval tail log line" > results/test-model/test-task/eval-tail.log
+          head -c 100000 /dev/urandom > /tmp/blob.bin
+          tar czf results/test-model/test-task/result.tgz -C /tmp blob.bin
+          set +e
+          bash scripts/commit_results.sh > /tmp/commit.log 2>&1
+          EC=$?
+          echo "commit_results exit: $EC"
+          tail -30 /tmp/commit.log
+          if [ $EC -ne 0 ]; then
+            echo "::error::commit_results failed; manual push attempt follows"
+            git push origin HEAD:results 2>&1 | head -20 | while IFS= read -r line; do echo "::error::$line"; done
+            git status -sb | head -5 | while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          fi
+          echo COMMIT_TEST_OK
