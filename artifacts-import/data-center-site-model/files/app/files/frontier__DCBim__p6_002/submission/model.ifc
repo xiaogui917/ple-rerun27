@@ -1,0 +1,129 @@
+$IFC4
+$EMAIL test@domain.com
+$TIME 2023-10-10T12:00:00Z
+
+IfcSite
+{
+    GlobalId = IFC4:0001;
+    Name = "Data Center Campus";
+    Description = "IFC4 BIM model for a two-phase data center campus";
+    DCD_Networks
+    {
+        Networks
+        [
+            IfcSiteNetwork
+            {
+                Name = "Road Network";
+                Geom = [[0, 0], [320, 280]];
+                Width_m = 15.0;
+                Phase = 1;
+            },
+            IfcSiteNetwork
+            {
+                Name = "MV Power Network";
+                Geom = [[0, 0], [320, 280]];
+                Width_m = 2.0;
+                Phase = 1;
+            }
+        ];
+    }
+};
+
+IfcBuilding
+{
+    GlobalId = IFC4:0002;
+    Name = "Data Hall P1";
+    Description = "Data Hall Phase 1";
+    Position = [0, 0, 0];
+    Size = [4500, 20, 13.8];
+    DCD_Layout
+    {
+        Polyline = [[0, 0], [4500, 0]];
+        Phase = 1;
+    }
+};
+
+IfcBuilding
+{
+    GlobalId = IFC4:0003;
+    Name = "Data Hall P2";
+    Description = "Data Hall Phase 2";
+    Position = [280, 0, 0];
+    Size = [4500, 20, 13.8];
+    DCD_Layout
+    {
+        Polyline = [[280, 0], [320, 280]];
+        Phase = 2;
+    }
+};
+
+IfcBuilding
+{
+    GlobalId = IFC4:0004;
+    Name = "Substation";
+    Description = "Substation";
+    Position = [160, 140, 0];
+    Size = [100, 10, 13.8];
+    DCD_Layout
+    {
+        Polyline = [[160, 140], [170, 150]];
+        Phase = 1;
+    }
+};
+
+IfcBuilding
+{
+    GlobalId = IFC4:0005;
+    Name = "Generator Yard";
+    Description = "Generator Yard";
+    Position = [180, 150, 0];
+    Size = [200, 10, 13.8];
+    DCD_Layout
+    {
+        Polyline = [[180, 150], [200, 160]];
+        Phase = 1;
+    }
+};
+
+IfcBuilding
+{
+    GlobalId = IFC4:0006;
+    Name = "Cooling Plant";
+    Description = "Cooling Plant";
+    Position = [100, 100, 0];
+    Size = [150, 10, 13.8];
+    DCD_Layout
+    {
+        Polyline = [[100, 100], [250, 100]];
+        Phase = 1;
+    }
+};
+
+IfcBuilding
+{
+    GlobalId = IFC4:0007;
+    Name = "Landscape Berm";
+    Description = "Landscape Berm";
+    Position = [160, 120, 0];
+    Size = [100, 10, 13.8];
+    DCD_Layout
+    {
+        Polyline = [[160, 120], [260, 120]];
+        Phase = 1;
+    }
+};
+
+IfcBuilding
+{
+    GlobalId = IFC4:0008;
+    Name = "Stormwater Retention Area";
+    Description = "Stormwater Retention Area";
+    Position = [200, 150, 0];
+    Size = [120, 10, 13.8];
+    DCD_Layout
+    {
+        Polyline = [[200, 150], [320, 150]];
+        Phase = 1;
+    }
+};
+

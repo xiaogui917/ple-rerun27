@@ -1,0 +1,21 @@
+# Method of Procedure and Design Basis
+
+## Design Basis
+- **Flow Rate**: The flow rate of the process water must be maintained at or above 10,000 gallons per hour to ensure effective flushing.
+- **pH Level**: The pH level of the process water must be maintained between 7.0 and 8.0 to ensure proper chemical reactions.
+- **Temperature**: The temperature of the process water must be maintained at or below 90°F to prevent thermal stress on the system components.
+- **Chemical Orders**: All chemical orders must be placed with the designated vendors to ensure the quality and supply of chemicals.
+- **Power Check**: The system must be powered within the range of 100kW to 200kW to ensure safe operation.
+
+## Method of Procedure
+1. **Initial Flush**: The initial flush will be performed using ChemClean1, a chlorine-based cleaner, at a concentration of 1000 ppm. The flow rate will be maintained at 10,000 gallons per hour.
+2. **Chemical Clean**: The chemical clean will be performed using PassiVate2, a passivator, at a concentration of 500 ppm. The flow rate will be maintained at 10,000 gallons per hour.
+3. **Drain Rinse**: The drain rinse will be performed with clean water to remove any residual chemicals. The flow rate will be maintained at 10,000 gallons per hour.
+4. **Passivation**: The passivation will be performed using PassiVate2, a passivator, at a concentration of 500 ppm. The flow rate will be maintained at 10,000 gallons per hour.
+5. **Hold**: The system will be held for inspection at a pH of 7.5 and a temperature of 90°F.
+6. **Final Fill**: The final fill will be performed with clean water to ensure the system is ready for operation.
+
+### Notes
+- All activities must be completed within the specified dates and locations.
+- All chemical orders must be placed within 7 days of the initial flush.
+- The power supply must be checked and confirmed within 10 days of the initial flush.

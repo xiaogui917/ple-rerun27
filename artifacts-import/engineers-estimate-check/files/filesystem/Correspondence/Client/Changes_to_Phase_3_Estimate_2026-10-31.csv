@@ -1,0 +1,4 @@
+Item,Quantity,Unit Price,Sheet,Change Type
+Pipe 1,100,500,C-6,Updated
+Pipe 2,200,400,C-8,Removed
+Pipe 3,300,600,C-9,Added
