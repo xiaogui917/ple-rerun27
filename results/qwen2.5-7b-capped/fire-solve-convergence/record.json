@@ -1,7 +1,7 @@
 {
   "model": "qwen2.5-7b-capped",
   "task": "fire-solve-convergence",
-  "duration_sec": 16392,
+  "duration_sec": 16618,
   "exit_code": 1,
   "results": {
     "submission": "xiaozhi-ple-harness",
@@ -11,8 +11,8 @@
     "unmeasured": [
       "fire-solve-convergence"
     ],
-    "judge_model": "qwen2.5-7b-capped-judge",
-    "date": "2026-12-06T01:05:49Z",
+    "judge_model": "qwen2.5-3b-capped-judge",
+    "date": "2026-12-06T05:03:18Z",
     "submission_dir": "/home/runner/work/sub",
     "model_base_url": "http://172.17.0.1:11434/v1",
     "no_export": false,
@@ -25,12 +25,12 @@
         "measured": false,
         "status": "grader failed: GRADER FAILED: judge failed: judge timed out after 840 s (3 gradings of its deliverables)",
         "kind": "grader failed",
-        "seconds": 8698,
-        "trial": "attempt1/jobs/dev/fire-solve-convergence__yeHXwvA",
+        "seconds": 9262,
+        "trial": "attempt1/jobs/dev/fire-solve-convergence__c7Uabpd",
         "tokens": {
-          "input": 106361,
-          "cache": 71942,
-          "output": 17108
+          "input": 129094,
+          "cache": 79555,
+          "output": 16292
         },
         "graded_by": "",
         "artifact": "",
