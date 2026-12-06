@@ -1,1 +1,1 @@
-kit check exit: 1
+kit check exit: 0

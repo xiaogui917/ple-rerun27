@@ -1,11 +1,25 @@
 Using CPython 3.12.3 interpreter at: /usr/bin/python3
 Creating virtual environment at: .venv
-Installed 17 packages in 16ms
+Installed 17 packages in 4ms
 [PASS] submission.yaml: xiaozhi-ple-harness: google-cloud/gemini-4-hydrogen, egress none
 [PASS] files: 6 files
-[PASS] build: bundle 115 MiB, built in 23 s; image plebench-serve:6cbf937434134077
-[FAIL] model: google-cloud/gemini-4-hydrogen through the egress proxy: HTTP 404: {"error":{"message":"model 'gemini-4-hydrogen' not found","type":"not_found_error","param":null,"code":null}}
+[PASS] build: bundle 115 MiB, built in 16 s; image plebench-serve:ebfa254f66b7c04d
+[PASS] model: Gemini 4 Hydrogen answered in 2.6 s through the egress proxy
+[PASS] listen: websocket accepted 1 s after start
+[PASS] smoke: hello.txt written, done in 35 s with 3 request(s), 3313 in / 177 out tokens; final message 'Done'
+[WARN] mcp: done after 8 request(s), but /app/mcp.txt holds '$result'; held-out tasks can expose MCP servers like this one (docs/protocol.md)
+[WARN] artifacts: 19 of 29 dev tasks usable, 10 empty
+  - the harness changed after these artifacts were made (changed since the run: submission.yaml): the reproduction run checks whether this harness gets similar scores
+  - data-hall-mep-routing-offset: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)
+  - eor-review-corrections: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)
+  - foundation-strategy: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)
+  - frame-extension-method: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)
+  - data-hall-device-takeoff: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)
+  - division-26-specifications: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)
+  - heat-rejection-life-cycle-cost: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)
+  - wind-diaphragm-shear: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)
+  - seismic-diaphragm-shear: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)
+  - roof-deck-design: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)
+  - what looks like an API key, in a file the graders read: artifacts/backfeed-energization-reply/files/app/tools/.apps_data/wiki_js/wiki_dump.sql:33407, artifacts/permission-to-operate-memo/files/app/tools/.apps_data/wiki_js/wiki_dump.sql:33407, artifacts/pre-application-capacity-response/files/app/tools/.apps_data/wiki_js/wiki_dump.sql:33407, artifacts/solar-witness-test-package/files/app/tools/.apps_data/wiki_js/wiki_dump.sql:1490 (advice: make sure it is no key of yours)
 
-  check the key, the model name and that its host is reachable
-
-not ready: fix the FAIL lines above (logs in /home/runner/.cache/plebench/xiaozhi-ple-harness)
+ready to submit (logs in /home/runner/.cache/plebench/xiaozhi-ple-harness)
