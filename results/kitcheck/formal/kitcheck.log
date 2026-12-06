@@ -1,0 +1,11 @@
+Using CPython 3.12.3 interpreter at: /usr/bin/python3
+Creating virtual environment at: .venv
+Installed 17 packages in 16ms
+[PASS] submission.yaml: xiaozhi-ple-harness: google-cloud/gemini-4-hydrogen, egress none
+[PASS] files: 6 files
+[PASS] build: bundle 115 MiB, built in 23 s; image plebench-serve:6cbf937434134077
+[FAIL] model: google-cloud/gemini-4-hydrogen through the egress proxy: HTTP 404: {"error":{"message":"model 'gemini-4-hydrogen' not found","type":"not_found_error","param":null,"code":null}}
+
+  check the key, the model name and that its host is reachable
+
+not ready: fix the FAIL lines above (logs in /home/runner/.cache/plebench/xiaozhi-ple-harness)

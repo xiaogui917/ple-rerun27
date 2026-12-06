@@ -1,0 +1,29 @@
+{
+ "submission": "xiaozhi-ple-harness",
+ "stages": [
+  {
+   "name": "submission.yaml",
+   "status": "pass",
+   "detail": "xiaozhi-ple-harness: google-cloud/gemini-4-hydrogen, egress none"
+  },
+  {
+   "name": "files",
+   "status": "pass",
+   "detail": "6 files"
+  },
+  {
+   "name": "build",
+   "status": "pass",
+   "detail": "bundle 115 MiB, built in 23 s; image plebench-serve:6cbf937434134077"
+  },
+  {
+   "name": "model",
+   "status": "fail",
+   "detail": "google-cloud/gemini-4-hydrogen through the egress proxy: HTTP 404: {\"error\":{\"message\":\"model 'gemini-4-hydrogen' not found\",\"type\":\"not_found_error\",\"param\":null,\"code\":null}}\n\n  check the key, the model name and that its host is reachable"
+  }
+ ],
+ "requested": [],
+ "unready": "",
+ "untested": [],
+ "ready": false
+}
