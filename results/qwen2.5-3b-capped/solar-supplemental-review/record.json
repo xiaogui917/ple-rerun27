@@ -1,0 +1,40 @@
+{
+  "model": "qwen2.5-3b-capped",
+  "task": "solar-supplemental-review",
+  "duration_sec": 2175,
+  "exit_code": 0,
+  "results": {
+    "submission": "xiaozhi-ple-harness",
+    "model": "openai-compatible/qwen2.5-3b-capped",
+    "score": 0.0,
+    "complete": true,
+    "unmeasured": [],
+    "judge_model": "qwen2.5-3b-capped-judge",
+    "date": "2026-12-06T02:02:36Z",
+    "submission_dir": "/home/runner/work/sub",
+    "model_base_url": "http://172.17.0.1:11434/v1",
+    "no_export": false,
+    "tasks_dir": "/home/runner/work/tasksdir/tasks",
+    "tasks": [
+      {
+        "id": "solar-supplemental-review",
+        "score": 0.0,
+        "reward": 0.0,
+        "measured": true,
+        "status": "ok",
+        "kind": "ok",
+        "seconds": 685,
+        "trial": "attempt1/jobs/dev/solar-supplemental-review__a2qwDdk",
+        "tokens": {
+          "input": 60853,
+          "cache": 52472,
+          "output": 3937
+        },
+        "graded_by": "",
+        "artifact": "",
+        "claimed": null
+      }
+    ]
+  },
+  "runner": "github-actions"
+}
