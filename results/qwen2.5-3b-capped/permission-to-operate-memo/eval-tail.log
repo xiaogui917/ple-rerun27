@@ -1,0 +1,47 @@
+note: model_api openai-compatible/qwen2.5-3b-capped is a model of your own, which runs locally only: the competition accepts only google-cloud/<id> models (docs/models.md)
+rubric and checks-judge tasks are judged by qwen2.5-3b-capped-judge at http://172.17.0.1:11434/v1 (JUDGE_* to change)
+building xiaozhi-ple-harness ...
+building permission-to-operate-memo's image, which its verifier starts from (up to 60 min) ...
+attempt 1: 1 task(s), 1 at a time; Harbor writes /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-permission-to-operate-memo/attempt1/harbor.log (tail -f it to follow)
+
+task                        score  status
+permission-to-operate-memo  0.000  ok (1610 s)
+
+xiaozhi-ple-harness (openai-compatible/qwen2.5-3b-capped): 0.000 over 1 task(s)
+results: /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-permission-to-operate-memo/results.json
+
+artifacts: 1 task(s) in /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-permission-to-operate-memo/artifacts
+  /home/runner/work/sub/artifacts: replaced permission-to-operate-memo
+  note: the harness had uncommitted changes when the run started; commit exactly those files, or the server sees a different harness than the one that made these artifacts
+artifacts/: 1 of 29 dev tasks usable, 28 missing
+  warning  28 of 29 dev tasks have no folder and count 0: data-hall-mep-routing, fire-test-validation-memo, data-hall-mep-routing-offset, eor-review-corrections, foundation-strategy and 23 more
+  missing  data-hall-mep-routing
+  missing  fire-test-validation-memo
+  missing  data-hall-mep-routing-offset
+  missing  eor-review-corrections
+  missing  foundation-strategy
+  missing  landscape-sheet-revision
+  missing  data-center-site-model
+  missing  engineers-estimate-check
+  missing  footing-settlement-verification
+  missing  solar-supplemental-review
+  missing  solar-witness-test-package
+  missing  frame-extension-method
+  missing  fire-solve-convergence
+  missing  les-mesh-resolution
+  missing  mv-conveyance-study
+  missing  data-hall-device-takeoff
+  missing  division-26-specifications
+  missing  heat-rejection-life-cycle-cost
+  missing  cooling-water-flush-plan
+  missing  wind-diaphragm-shear
+  missing  seismic-diaphragm-shear
+  missing  roof-deck-design
+  missing  fill-compaction-acceptance
+  missing  shoring-design-verification
+  missing  emergency-spillway-check
+  missing  pre-application-capacity-response
+  ok       permission-to-operate-memo  (6 file(s), 9.0 MiB)
+  missing  backfeed-energization-reply
+  missing  lv-cable-sizing
+commit them with the harness: git -C /home/runner/work/sub add -A && git -C /home/runner/work/sub commit -m 'dev artifacts'
