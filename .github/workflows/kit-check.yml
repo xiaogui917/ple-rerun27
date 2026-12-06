@@ -35,6 +35,12 @@ jobs:
           MODEL: qwen2.5-3b-capped
         run: bash scripts/runner_setup.sh
 
+      - name: Serve formal model name as local stand-in (Ollama alias)
+        run: |
+          printf 'FROM qwen2.5:3b\nPARAMETER num_predict 2048\nPARAMETER num_ctx 8192\n' > /tmp/Modelfile.standin
+          ollama create gemini-4-hydrogen -f /tmp/Modelfile.standin
+          ollama list
+
       - name: Prepare formal entry (my-harness as-is, artifacts included if present)
         run: |
           mkdir -p $HOME/work
