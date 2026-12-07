@@ -5,9 +5,9 @@ building pre-application-capacity-response's image, which its verifier starts fr
 attempt 1: 1 task(s), 1 at a time; Harbor writes /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-pre-application-capacity-response/attempt1/harbor.log (tail -f it to follow)
 
 task                               score  status
-pre-application-capacity-response  0.410  ok (1177 s)
+pre-application-capacity-response  0.077  ok (2437 s)
 
-xiaozhi-ple-harness (openai-compatible/qwen2.5-3b-capped): 0.410 over 1 task(s)
+xiaozhi-ple-harness (openai-compatible/qwen2.5-3b-capped): 0.077 over 1 task(s)
 results: /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-pre-application-capacity-response/results.json
 
 artifacts: 1 task(s) in /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-pre-application-capacity-response/artifacts

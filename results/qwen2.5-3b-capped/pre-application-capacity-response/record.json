@@ -1,16 +1,16 @@
 {
   "model": "qwen2.5-3b-capped",
   "task": "pre-application-capacity-response",
-  "duration_sec": 2598,
+  "duration_sec": 3696,
   "exit_code": 0,
   "results": {
     "submission": "xiaozhi-ple-harness",
     "model": "openai-compatible/qwen2.5-3b-capped",
-    "score": 0.410256,
+    "score": 0.076923,
     "complete": true,
     "unmeasured": [],
     "judge_model": "qwen2.5-3b-capped-judge",
-    "date": "2026-12-05T20:21:20Z",
+    "date": "2026-12-07T05:20:37Z",
     "submission_dir": "/home/runner/work/sub",
     "model_base_url": "http://172.17.0.1:11434/v1",
     "no_export": false,
@@ -18,17 +18,17 @@
     "tasks": [
       {
         "id": "pre-application-capacity-response",
-        "score": 0.410256,
-        "reward": 0.410256,
+        "score": 0.076923,
+        "reward": 0.076923,
         "measured": true,
         "status": "ok",
         "kind": "ok",
-        "seconds": 1177,
-        "trial": "attempt1/jobs/dev/pre-application-capacity-respons__62EqPYp",
+        "seconds": 2437,
+        "trial": "attempt1/jobs/dev/pre-application-capacity-respons__CHSHeKQ",
         "tokens": {
-          "input": 51504,
-          "cache": 42351,
-          "output": 7781
+          "input": 83987,
+          "cache": 54558,
+          "output": 11877
         },
         "graded_by": "",
         "artifact": "",
