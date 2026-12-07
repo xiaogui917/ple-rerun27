@@ -5,9 +5,9 @@ building les-mesh-resolution's image, which its verifier starts from (up to 60 m
 attempt 1: 1 task(s), 1 at a time; Harbor writes /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-les-mesh-resolution/attempt1/harbor.log (tail -f it to follow)
 
 task                 score  status
-les-mesh-resolution  1.000  ok (671 s)
+les-mesh-resolution  0.000  ok (13065 s)
 
-xiaozhi-ple-harness (openai-compatible/qwen2.5-3b-capped): 1.000 over 1 task(s)
+xiaozhi-ple-harness (openai-compatible/qwen2.5-3b-capped): 0.000 over 1 task(s)
 results: /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-les-mesh-resolution/results.json
 
 artifacts: 1 task(s) in /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-les-mesh-resolution/artifacts
@@ -28,7 +28,7 @@ artifacts/: 1 of 29 dev tasks usable, 28 missing
   missing  solar-witness-test-package
   missing  frame-extension-method
   missing  fire-solve-convergence
-  ok       les-mesh-resolution  (2 file(s), 0.8 MiB)
+  ok       les-mesh-resolution  (0 file(s), 0.0 MiB)
   missing  mv-conveyance-study
   missing  data-hall-device-takeoff
   missing  division-26-specifications
