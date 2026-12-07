@@ -1,16 +1,16 @@
 {
   "model": "qwen2.5-3b-capped",
   "task": "emergency-spillway-check",
-  "duration_sec": 2658,
+  "duration_sec": 2973,
   "exit_code": 0,
   "results": {
     "submission": "xiaozhi-ple-harness",
     "model": "openai-compatible/qwen2.5-3b-capped",
-    "score": 0.459459,
+    "score": 0.0,
     "complete": true,
     "unmeasured": [],
     "judge_model": "qwen2.5-3b-capped-judge",
-    "date": "2026-12-05T20:57:55Z",
+    "date": "2026-12-07T04:37:25Z",
     "submission_dir": "/home/runner/work/sub",
     "model_base_url": "http://172.17.0.1:11434/v1",
     "no_export": false,
@@ -18,17 +18,17 @@
     "tasks": [
       {
         "id": "emergency-spillway-check",
-        "score": 0.459459,
-        "reward": 0.459459,
+        "score": 0.0,
+        "reward": 0.0,
         "measured": true,
         "status": "ok",
         "kind": "ok",
-        "seconds": 1580,
-        "trial": "attempt1/jobs/dev/emergency-spillway-check__pTCVUFZ",
+        "seconds": 2205,
+        "trial": "attempt1/jobs/dev/emergency-spillway-check__AEwMi2N",
         "tokens": {
-          "input": 79882,
-          "cache": 69743,
-          "output": 7075
+          "input": 79239,
+          "cache": 66527,
+          "output": 13317
         },
         "graded_by": "",
         "artifact": "",

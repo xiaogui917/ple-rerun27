@@ -5,9 +5,9 @@ building emergency-spillway-check's image, which its verifier starts from (up to
 attempt 1: 1 task(s), 1 at a time; Harbor writes /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-emergency-spillway-check/attempt1/harbor.log (tail -f it to follow)
 
 task                      score  status
-emergency-spillway-check  0.459  ok (1580 s)
+emergency-spillway-check  0.000  ok (2205 s)
 
-xiaozhi-ple-harness (openai-compatible/qwen2.5-3b-capped): 0.459 over 1 task(s)
+xiaozhi-ple-harness (openai-compatible/qwen2.5-3b-capped): 0.000 over 1 task(s)
 results: /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-emergency-spillway-check/results.json
 
 artifacts: 1 task(s) in /home/runner/work/ple-kit/runs/qwen2.5-3b-capped-emergency-spillway-check/artifacts
@@ -39,7 +39,7 @@ artifacts/: 1 of 29 dev tasks usable, 28 missing
   missing  roof-deck-design
   missing  fill-compaction-acceptance
   missing  shoring-design-verification
-  ok       emergency-spillway-check  (7 file(s), 0.9 MiB)
+  ok       emergency-spillway-check  (14 file(s), 0.3 MiB)
   missing  pre-application-capacity-response
   missing  permission-to-operate-memo
   missing  backfeed-energization-reply
