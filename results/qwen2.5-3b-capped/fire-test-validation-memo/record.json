@@ -1,16 +1,16 @@
 {
   "model": "qwen2.5-3b-capped",
   "task": "fire-test-validation-memo",
-  "duration_sec": 4027,
+  "duration_sec": 17975,
   "exit_code": 0,
   "results": {
     "submission": "xiaozhi-ple-harness",
     "model": "openai-compatible/qwen2.5-3b-capped",
-    "score": 0.0,
+    "score": 0.105769,
     "complete": true,
     "unmeasured": [],
     "judge_model": "qwen2.5-3b-capped-judge",
-    "date": "2026-12-05T18:19:11Z",
+    "date": "2026-12-07T08:33:39Z",
     "submission_dir": "/home/runner/work/sub",
     "model_base_url": "http://172.17.0.1:11434/v1",
     "no_export": false,
@@ -18,19 +18,19 @@
     "tasks": [
       {
         "id": "fire-test-validation-memo",
-        "score": 0.0,
-        "reward": 0.0,
+        "score": 0.105769,
+        "reward": 0.105769,
         "measured": true,
-        "status": "ok; graded again from its deliverables",
+        "status": "ok",
         "kind": "ok",
-        "seconds": 1024,
-        "trial": "attempt1/jobs/dev/fire-test-validation-memo__aj3RTrG",
+        "seconds": 17540,
+        "trial": "attempt1/jobs/dev/fire-test-validation-memo__3PZUdfY",
         "tokens": {
-          "input": 75530,
-          "cache": 66278,
-          "output": 4924
+          "input": 446221,
+          "cache": 56761,
+          "output": 120430
         },
-        "graded_by": "attempt1-regrade1/jobs/dev/fire-test-validation-memo__fp76ZDf",
+        "graded_by": "",
         "artifact": "",
         "claimed": null
       }
