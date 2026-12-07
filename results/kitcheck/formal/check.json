@@ -14,12 +14,12 @@
   {
    "name": "build",
    "status": "pass",
-   "detail": "bundle 115 MiB, built in 16 s; image plebench-serve:ebfa254f66b7c04d"
+   "detail": "bundle 115 MiB, built in 24 s; image plebench-serve:50fc6f50ec9a6995"
   },
   {
    "name": "model",
    "status": "pass",
-   "detail": "Gemini 4 Hydrogen answered in 2.6 s through the egress proxy"
+   "detail": "Gemini 4 Hydrogen answered in 2.8 s through the egress proxy"
   },
   {
    "name": "listen",
@@ -29,17 +29,17 @@
   {
    "name": "smoke",
    "status": "pass",
-   "detail": "hello.txt written, done in 35 s with 3 request(s), 3313 in / 177 out tokens; final message 'Done'"
+   "detail": "hello.txt written, done in 30 s with 2 request(s), 2756 in / 55 out tokens; final message 'done'"
   },
   {
    "name": "mcp",
    "status": "warn",
-   "detail": "done after 8 request(s), but /app/mcp.txt holds '$result'; held-out tasks can expose MCP servers like this one (docs/protocol.md)"
+   "detail": "done after 8 request(s), but /app/mcp.txt holds 'apps__secret_word'; held-out tasks can expose MCP servers like this one (docs/protocol.md)"
   },
   {
    "name": "artifacts",
    "status": "warn",
-   "detail": "19 of 29 dev tasks usable, 10 empty\n  - the harness changed after these artifacts were made (changed since the run: submission.yaml): the reproduction run checks whether this harness gets similar scores\n  - data-hall-mep-routing-offset: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - eor-review-corrections: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - foundation-strategy: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - frame-extension-method: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - data-hall-device-takeoff: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - division-26-specifications: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - heat-rejection-life-cycle-cost: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - wind-diaphragm-shear: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - seismic-diaphragm-shear: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - roof-deck-design: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - what looks like an API key, in a file the graders read: artifacts/backfeed-energization-reply/files/app/tools/.apps_data/wiki_js/wiki_dump.sql:33407, artifacts/permission-to-operate-memo/files/app/tools/.apps_data/wiki_js/wiki_dump.sql:33407, artifacts/pre-application-capacity-response/files/app/tools/.apps_data/wiki_js/wiki_dump.sql:33407, artifacts/solar-witness-test-package/files/app/tools/.apps_data/wiki_js/wiki_dump.sql:1490 (advice: make sure it is no key of yours)"
+   "detail": "19 of 29 dev tasks usable, 10 empty\n  - the harness changed after these artifacts were made (changed since the run: serve.py, submission.yaml): the reproduction run checks whether this harness gets similar scores\n  - data-hall-mep-routing-offset: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - eor-review-corrections: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - foundation-strategy: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - frame-extension-method: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - data-hall-device-takeoff: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - division-26-specifications: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - heat-rejection-life-cycle-cost: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - wind-diaphragm-shear: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - seismic-diaphragm-shear: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - roof-deck-design: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)\n  - what looks like an API key, in a file the graders read: artifacts/backfeed-energization-reply/files/app/tools/.apps_data/wiki_js/wiki_dump.sql:33407, artifacts/permission-to-operate-memo/files/app/tools/.apps_data/wiki_js/wiki_dump.sql:33407, artifacts/pre-application-capacity-response/files/app/tools/.apps_data/wiki_js/wiki_dump.sql:33407, artifacts/solar-witness-test-package/files/app/tools/.apps_data/wiki_js/wiki_dump.sql:1490 (advice: make sure it is no key of yours)"
   }
  ],
  "requested": [],
