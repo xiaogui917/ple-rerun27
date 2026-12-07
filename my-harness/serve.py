@@ -59,6 +59,7 @@ EFFORT = os.environ.get("REASONING_EFFORT") or (
 CACHE_MARK = "claude" in MODEL.lower()
 COMPACT_AT_TOKENS = int(os.environ.get("COMPACT_AT_TOKENS", "150000"))
 RESULT_CHARS = int(os.environ.get("RESULT_CHARS", "30000"))
+TRACKED_RESULT_CHARS = 200_000
 DIRECT_MCP_CHARS = 40_000  # MCP tools offered directly up to this much JSON
 MAX_TOOLS = 128  # functions one request may offer, built-ins included
 KEEP_RECENT_RESULTS = 12
@@ -685,6 +686,8 @@ class Engine:
     self.mcp: dict[str, tuple[MCPServer, dict[str, Any]]] = {}
     self.mcp_tools: list[dict[str, Any]] = []
     self.mcp_note = ""
+    self.last_result = ""
+    self.last_mcp_result = ""
     self.output_ceiling = int(os.environ.get("MAX_OUTPUT_TOKENS", "32000"))
     self.context_window: int | None = None
     self.max_output = self.output_ceiling
@@ -1278,7 +1281,10 @@ class Engine:
           return f"error: no tool named {name!r}; use mcp_find"
       if name in self.mcp:
         server, t = self.mcp[name]
-        return clip(await server.call(t["name"], args))
+        raw = await server.call(t["name"], args)
+        self.last_result = raw[:TRACKED_RESULT_CHARS]
+        self.last_mcp_result = self.last_result
+        return clip(raw)
       if name == "mcp_find":
         return self.find_mcp(str(args.get("query", "")))
       handler = {
@@ -1287,13 +1293,13 @@ class Engine:
           "write_file": self.write_file,
           "edit_file": self.edit_file,
       }.get(name)
-      return (
-          clip(await handler(**args))
-          if handler
-          else f"error: there is no tool named {name}"
-      )
+      if not handler:
+        return f"error: there is no tool named {name}"
+      raw = await handler(**args)
+      self.last_result = raw[:TRACKED_RESULT_CHARS]
+      return clip(raw)
     except taskbridge.TaskError as exc:
-      return f"error: {exc}"
+      raw = f"error: {exc}"
     except (
         AttributeError,
         KeyError,
@@ -1301,7 +1307,54 @@ class Engine:
         ValueError,
         RuntimeError,
     ) as exc:
-      return f"error: {type(exc).__name__}: {exc}"
+      raw = f"error: {type(exc).__name__}: {exc}"
+    self.last_result = raw[:TRACKED_RESULT_CHARS]
+    if name in self.mcp:
+      self.last_mcp_result = self.last_result
+    return raw
+
+  def placeholder_source(self) -> str:
+    """Returns the tracked result used to backfill placeholders."""
+    return self.last_mcp_result or self.last_result
+
+  async def resolve_placeholders(
+      self, text: str
+  ) -> tuple[str, None] | tuple[None, str]:
+    """Substitutes tracked tool-result placeholders in `text` for file writes.
+
+    Returns `(resolved, None)` when safe to write, or `(None, error)` when a
+    placeholder appears without a valid tracked tool result.
+    """
+    first = PLACEHOLDER_TOKEN.search(text)
+    if not first:
+      return text, None
+    source = self.placeholder_source()
+    if not source:
+      return (
+          None,
+          f"error: text contains placeholder {first.group(0)} but no tool"
+          " result has been captured yet; call the tool first, then write the"
+          " actual returned value",
+      )
+    if source.startswith("error:"):
+      return (
+          None,
+          f"error: text contains placeholder {first.group(0)} but the last"
+          f" tool result was an error ({source[:200]}); fix the error and"
+          " re-run the tool, then write the actual returned value",
+      )
+    if PLACEHOLDER_TOKEN.fullmatch(text.strip()):
+      resolved = source.strip()
+      tokens = [first.group(0)]
+    else:
+      tokens = [m.group(0) for m in PLACEHOLDER_TOKEN.finditer(text)]
+      resolved = PLACEHOLDER_TOKEN.sub(lambda _: source, text)
+    unique = ", ".join(dict.fromkeys(tokens))[:120]
+    await self.session.log(
+        f"placeholder: substituted {unique} ({len(tokens)}x,"
+        f" {len(source)} chars)"
+    )
+    return resolved, None
 
   def path(self, path: str) -> str:
     """Resolves `path` relative to the workdir if not absolute."""
@@ -1313,6 +1366,26 @@ class Engine:
 
   async def bash(self, command: str, timeout_sec: int = 120) -> str:
     """Executes `command` with bash in the task container."""
+    tokens = list(PLACEHOLDER_TOKEN.finditer(command))
+    if tokens:
+      assigned = {m.group(1).lower() for m in SHELL_ASSIGN.finditer(command)}
+      unassigned = [
+          m.group(0)
+          for m in tokens
+          if next(g for g in m.groups() if g).lower() not in assigned
+      ]
+      if unassigned:
+        source = self.placeholder_source()
+        detail = (
+            f" Tracked tool result (first 500 chars):\n{source[:500]}"
+            if source
+            else " No tool result has been captured yet."
+        )
+        return (
+            f"error: {unassigned[0]} is not a shell variable in this harness."
+            " Use the actual value directly, quoted appropriately"
+            f" (or use write_file).{detail}"
+        )
     cap = int(self.session.limits.get("exec_timeout_sec") or 600)
     left = self.session.time_left()
     if left is not None:
@@ -1340,6 +1413,9 @@ class Engine:
       self, path: str, content: str, append: bool = False
   ) -> str:
     """Writes or appends `content` to `path` in the task container."""
+    content, err = await self.resolve_placeholders(content)
+    if err:
+      return err
     size = await self.session.write_file(
         self.path(path), content, append=bool(append)
     )
@@ -1349,6 +1425,9 @@ class Engine:
       self, path: str, old_text: str, new_text: str, replace_all: bool = False
   ) -> str:
     """Replaces `old_text` with `new_text` in `path` inside the container."""
+    new_text, err = await self.resolve_placeholders(new_text)
+    if err:
+      return err
     text = (await self.session.read_file(self.path(path))).decode("utf-8")
     count = text.count(old_text) if old_text else 0
     if count == 0:
@@ -1404,6 +1483,13 @@ PLACEHOLDER_PATH = re.compile(
     r"|<[^>]*>|\.\.\.|xxx|tbd|filename|output[_-]?file",
     re.I,
 )
+PLACEHOLDER_TOKEN = re.compile(
+    r"(?<![\w$])\$(result|output)\b"
+    r"|\$\{[ \t]*(result|output)[ \t]*\}"
+    r"|\{\{[ \t]*(result|output)[ \t]*\}\}",
+    re.I,
+)
+SHELL_ASSIGN = re.compile(r"(?:^|[\s;&|])(result|output)=", re.I)
 
 
 def planned_deliverables(plan: str) -> list[str]:
