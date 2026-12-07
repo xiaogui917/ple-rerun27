@@ -1,16 +1,16 @@
 {
   "model": "qwen2.5-7b-capped",
   "task": "les-mesh-resolution",
-  "duration_sec": 3032,
+  "duration_sec": 2210,
   "exit_code": 0,
   "results": {
     "submission": "xiaozhi-ple-harness",
     "model": "openai-compatible/qwen2.5-7b-capped",
-    "score": 0.304878,
+    "score": 0.0,
     "complete": true,
     "unmeasured": [],
-    "judge_model": "qwen2.5-7b-capped-judge",
-    "date": "2026-12-05T21:16:48Z",
+    "judge_model": "qwen2.5-3b-capped-judge",
+    "date": "2026-12-07T04:44:35Z",
     "submission_dir": "/home/runner/work/sub",
     "model_base_url": "http://172.17.0.1:11434/v1",
     "no_export": false,
@@ -18,17 +18,17 @@
     "tasks": [
       {
         "id": "les-mesh-resolution",
-        "score": 0.304878,
-        "reward": 0.304878,
+        "score": 0.0,
+        "reward": 0.0,
         "measured": true,
         "status": "ok",
         "kind": "ok",
-        "seconds": 1978,
-        "trial": "attempt1/jobs/dev/les-mesh-resolution__iu9G8iK",
+        "seconds": 1492,
+        "trial": "attempt1/jobs/dev/les-mesh-resolution__tpjBqkV",
         "tokens": {
-          "input": 71961,
-          "cache": 60932,
-          "output": 7736
+          "input": 62590,
+          "cache": 53515,
+          "output": 4648
         },
         "graded_by": "",
         "artifact": "",

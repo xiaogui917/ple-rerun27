@@ -1,13 +1,13 @@
 note: model_api openai-compatible/qwen2.5-7b-capped is a model of your own, which runs locally only: the competition accepts only google-cloud/<id> models (docs/models.md)
-rubric and checks-judge tasks are judged by qwen2.5-7b-capped-judge at http://172.17.0.1:11434/v1 (JUDGE_* to change)
+rubric and checks-judge tasks are judged by qwen2.5-3b-capped-judge at http://172.17.0.1:11434/v1 (JUDGE_* to change)
 building xiaozhi-ple-harness ...
 building les-mesh-resolution's image, which its verifier starts from (up to 60 min) ...
 attempt 1: 1 task(s), 1 at a time; Harbor writes /home/runner/work/ple-kit/runs/qwen2.5-7b-capped-les-mesh-resolution/attempt1/harbor.log (tail -f it to follow)
 
 task                 score  status
-les-mesh-resolution  0.305  ok (1978 s)
+les-mesh-resolution  0.000  ok (1492 s)
 
-xiaozhi-ple-harness (openai-compatible/qwen2.5-7b-capped): 0.305 over 1 task(s)
+xiaozhi-ple-harness (openai-compatible/qwen2.5-7b-capped): 0.000 over 1 task(s)
 results: /home/runner/work/ple-kit/runs/qwen2.5-7b-capped-les-mesh-resolution/results.json
 
 artifacts: 1 task(s) in /home/runner/work/ple-kit/runs/qwen2.5-7b-capped-les-mesh-resolution/artifacts
@@ -28,7 +28,7 @@ artifacts/: 1 of 29 dev tasks usable, 28 missing
   missing  solar-witness-test-package
   missing  frame-extension-method
   missing  fire-solve-convergence
-  ok       les-mesh-resolution  (2 file(s), 1.1 MiB)
+  ok       les-mesh-resolution  (0 file(s), 0.1 MiB)
   missing  mv-conveyance-study
   missing  data-hall-device-takeoff
   missing  division-26-specifications
