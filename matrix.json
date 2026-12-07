@@ -1,62 +1,9 @@
 [
-  {
-    "model": "qwen2.5-3b-capped",
-    "task": "backfeed-energization-reply"
-  },
-  {
-    "model": "qwen2.5-7b-capped",
-    "task": "backfeed-energization-reply"
-  },
-  {
-    "model": "qwen2.5-3b-capped",
-    "task": "footing-settlement-verification"
-  },
-  {
-    "model": "qwen2.5-7b-capped",
-    "task": "footing-settlement-verification"
-  },
-  {
-    "model": "qwen2.5-3b-capped",
-    "task": "permission-to-operate-memo"
-  },
-  {
-    "model": "qwen2.5-7b-capped",
-    "task": "pre-application-capacity-response"
-  },
-  {
-    "model": "qwen2.5-3b-capped",
-    "task": "solar-supplemental-review"
-  },
-  {
-    "model": "qwen2.5-7b-capped",
-    "task": "solar-supplemental-review"
-  },
-  {
-    "model": "qwen2.5-3b-capped",
-    "task": "solar-witness-test-package"
-  },
-  {
-    "model": "qwen2.5-7b-capped",
-    "task": "solar-witness-test-package"
-  },
-  {
-    "model": "qwen2.5-3b-capped",
-    "task": "shoring-design-verification"
-  },
-  {
-    "model": "qwen2.5-7b-capped",
-    "task": "fill-compaction-acceptance"
-  },
-  {
-    "model": "qwen2.5-7b-capped",
-    "task": "fire-test-validation-memo"
-  },
-  {
-    "model": "qwen2.5-7b-capped",
-    "task": "emergency-spillway-check"
-  },
-  {
-    "model": "qwen2.5-7b-capped",
-    "task": "fire-solve-convergence"
-  }
+  {"model": "qwen2.5-3b-capped", "task": "les-mesh-resolution"},
+  {"model": "qwen2.5-7b-capped", "task": "les-mesh-resolution"},
+  {"model": "qwen2.5-3b-capped", "task": "emergency-spillway-check"},
+  {"model": "qwen2.5-3b-capped", "task": "pre-application-capacity-response"},
+  {"model": "qwen2.5-7b-capped", "task": "pre-application-capacity-response"},
+  {"model": "qwen2.5-3b-capped", "task": "backfeed-energization-reply"},
+  {"model": "qwen2.5-3b-capped", "task": "fire-test-validation-memo"}
 ]
