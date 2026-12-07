@@ -688,6 +688,7 @@ class Engine:
     self.mcp_note = ""
     self.last_result = ""
     self.last_mcp_result = ""
+    self.mcp_results: dict[str, str] = {}
     self.output_ceiling = int(os.environ.get("MAX_OUTPUT_TOKENS", "32000"))
     self.context_window: int | None = None
     self.max_output = self.output_ceiling
@@ -1282,8 +1283,7 @@ class Engine:
       if name in self.mcp:
         server, t = self.mcp[name]
         raw = await server.call(t["name"], args)
-        self.last_result = raw[:TRACKED_RESULT_CHARS]
-        self.last_mcp_result = self.last_result
+        self.record_mcp_result(name, t["name"], raw)
         return clip(raw)
       if name == "mcp_find":
         return self.find_mcp(str(args.get("query", "")))
@@ -1308,26 +1308,79 @@ class Engine:
         RuntimeError,
     ) as exc:
       raw = f"error: {type(exc).__name__}: {exc}"
-    self.last_result = raw[:TRACKED_RESULT_CHARS]
     if name in self.mcp:
-      self.last_mcp_result = self.last_result
+      self.record_mcp_result(name, self.mcp[name][1].get("name", ""), raw)
+    else:
+      self.last_result = raw[:TRACKED_RESULT_CHARS]
     return raw
+
+  def record_mcp_result(self, key: str, bare: str, raw: str) -> None:
+    """Stores a capped MCP result globally and under both tool names."""
+    capped = raw[:TRACKED_RESULT_CHARS]
+    self.last_result = capped
+    self.last_mcp_result = capped
+    self.mcp_results[key] = capped
+    if bare:
+      self.mcp_results[bare] = capped
+
+  def known_mcp_names(self) -> set[str]:
+    """Returns all registered MCP tool names (namespaced and bare)."""
+    names = set(self.mcp)
+    for _, t in self.mcp.values():
+      bare = t.get("name")
+      if bare:
+        names.add(bare)
+    return names
 
   def placeholder_source(self) -> str:
     """Returns the tracked result used to backfill placeholders."""
     return self.last_mcp_result or self.last_result
 
+  async def _resolve_tool_name(
+      self, text: str
+  ) -> tuple[str, None] | tuple[None, str]:
+    """Backfills exact MCP tool-name content with that tool's tracked result."""
+    stripped = text.strip()
+    if not stripped or stripped not in self.known_mcp_names():
+      return text, None
+    if stripped not in self.mcp_results:
+      return (
+          None,
+          f"error: text is the MCP tool name {stripped!r}, not its result;"
+          " call the tool first and write the value it returns",
+      )
+    source = self.mcp_results[stripped]
+    if source.startswith("error:"):
+      return (
+          None,
+          f"error: text is the MCP tool name {stripped!r}, not its result,"
+          f" and the tool call failed ({source[:200]}); fix the error and"
+          " re-run the tool, then write the actual returned value",
+      )
+    if not source.strip():
+      return (
+          None,
+          f"error: text is the MCP tool name {stripped!r}, not its result,"
+          " and the tool returned an empty result; re-run the tool and write"
+          " the value it returns",
+      )
+    resolved = source.strip()
+    await self.session.log(
+        f"placeholder: tool-name backfill {stripped} ({len(source)} chars)"
+    )
+    return resolved, None
+
   async def resolve_placeholders(
       self, text: str
   ) -> tuple[str, None] | tuple[None, str]:
-    """Substitutes tracked tool-result placeholders in `text` for file writes.
+    """Substitutes tracked tool-result placeholders or MCP tool names in `text`.
 
     Returns `(resolved, None)` when safe to write, or `(None, error)` when a
-    placeholder appears without a valid tracked tool result.
+    placeholder or known MCP tool name lacks a valid tracked result.
     """
     first = PLACEHOLDER_TOKEN.search(text)
     if not first:
-      return text, None
+      return await self._resolve_tool_name(text)
     source = self.placeholder_source()
     if not source:
       return (
